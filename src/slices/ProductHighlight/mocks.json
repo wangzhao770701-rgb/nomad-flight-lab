@@ -1,0 +1,30 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"title": {
+				"__TYPE__": "FieldContent",
+				"value": "bend",
+				"type": "Text"
+			},
+			"product_handle": {
+				"__TYPE__": "FieldContent",
+				"value": "climb",
+				"type": "Text"
+			},
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Cillum ullamco commodo deserunt Lorem. Veniam minim nostrud nulla ullamco pariatur id. Mollit cillum deserunt consectetur et quis irure labore ex ipsum labore deserunt in."
+						}
+					}
+				]
+			}
+		},
+		"items": []
+	}
+]

@@ -27,6 +27,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        {/* 把刚才那个 <div className="tech-scanline" /> 删掉 */}
         {children}
       </body>
     </html>
