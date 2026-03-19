@@ -6,6 +6,7 @@ export interface Product {
   title: string;     // 名字
   description: string; // 描述
   images: {
+    nodes: { node: { url: string; altText?: string | undefined; }; }[];
     edges: {
       node: {
         url: string;     // 图片地址
@@ -113,17 +114,28 @@ export async function getProducts(): Promise<Product[]> {
     products: { edges: { node: Product }[] };
   }>({ query });
 
-  // 整理一下拿回来的货，把多余的包装（edges/node）拆掉，直接返回产品数组
-  return response.data.products.edges.map((edge) => edge.node);
+  // 重点：在这里做个兜底，防止有的产品数据不全导致整页白屏
+  return response.data.products.edges.map((edge) => {
+    const node = edge.node;
+    // 如果没有价格，给它一个默认值，防止前端挂掉
+    if (!node.priceRange) {
+      node.priceRange = {
+        minVariantPrice: { amount: "0.0", currencyCode: "USD" }
+      };
+    }
+    return node;
+  });
 }
 export async function getProductByHandle(handle: string): Promise<Product | null> {
   const query = `
      query getProduct($handle: String!) {
        product(handle: $handle) {
          id
+         handle
          title
          description
-         images(first: 5) {
+         descriptionHtml # 新增：获取带 HTML 的描述
+         images(first: 10) { # 建议多拿几张，详情页轮播用
            edges {
              node {
                url
@@ -131,16 +143,15 @@ export async function getProductByHandle(handle: string): Promise<Product | null
              }
            }
          }
-         # --- 检查你这里有没有写 variants ---
-         variants(first: 10) {
+         variants(first: 15) {
            edges {
              node {
                id
                title
                availableForSale
-               # 必须要取 image 字段，点击尺码才能换图
-               image {
+               image { # 确保这个 image 能取到
                  url
+                 altText
                }
                price {
                  amount
@@ -153,9 +164,10 @@ export async function getProductByHandle(handle: string): Promise<Product | null
      }
    `;
 
+  // 注意：这里 variables 里的 handle 也要传给 shopifyFetch
   const response = await shopifyFetch<{ product: Product }>({
     query,
-    variables: { handle }, // 把 Prismic 传过来的 handle 传给 Shopify
+    variables: { handle }, 
   });
 
   return response.data.product;
