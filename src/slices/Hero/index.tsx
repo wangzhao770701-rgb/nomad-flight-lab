@@ -1,8 +1,9 @@
 // src/slices/Hero/index.tsx
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
-import { PrismicText, PrismicRichText } from "@prismicio/react";
-export default function Hero({ slice }: SliceComponentProps<Content.HeroSlice>): JSX.Element {
+import { PrismicText } from "@prismicio/react";
+
+export default function Hero({ slice }: SliceComponentProps<Content.HeroSlice>) {
   return (
     <section className="relative h-[80vh] flex items-center justify-start px-8 border-b border-tech-border">
       <div className="z-10 max-w-4xl">

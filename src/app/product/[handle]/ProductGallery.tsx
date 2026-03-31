@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 interface GalleryProps {
   // 这里给 images 一个默认空数组，防止父组件没传数据时崩掉
@@ -10,20 +10,8 @@ interface GalleryProps {
 }
 
 export default function ProductGallery({ images = [], selectedVariantImage }: GalleryProps) {
-  // 1. 初始化为空字符串，不再直接读取 images[0]
-  const [activeImage, setActiveImage] = useState('');
-
-  // 2. 核心逻辑：监听数据变化，动态更新主图
-  useEffect(() => {
-    // 优先级 1：如果选了特定的变体（比如选了黑色尺码），显示变体图
-    if (selectedVariantImage) {
-      setActiveImage(selectedVariantImage);
-    } 
-    // 优先级 2：如果没有选变体，但图片列表到了，显示第一张图
-    else if (images.length > 0) {
-      setActiveImage(images[0]?.node?.url || '');
-    }
-  }, [images, selectedVariantImage]);
+  const [manualActiveImage, setManualActiveImage] = useState('');
+  const activeImage = selectedVariantImage || manualActiveImage || images[0]?.node?.url || '';
 
   // --- 3. 安全开关：如果没有图片数据，显示一个机能风的 Loading 占位 ---
   if (!images || images.length === 0) {
@@ -71,7 +59,8 @@ export default function ProductGallery({ images = [], selectedVariantImage }: Ga
         {images.map(({ node: img }, index) => (
           <button
             key={img.url}
-            onClick={() => setActiveImage(img.url)}
+            type="button"
+            onClick={() => setManualActiveImage(img.url)}
             className={`
               relative flex-shrink-0 w-20 aspect-square border transition-all duration-300
               ${activeImage === img.url 

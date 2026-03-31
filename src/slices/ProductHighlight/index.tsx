@@ -2,6 +2,7 @@ import { Content } from "@prismicio/client";
 import { SliceComponentProps, PrismicRichText } from "@prismicio/react";
 import { getProductByHandle } from "@/lib/shopify"; // 引入刚才写的函数
 import Image from "next/image"; // Next.js 图片优化
+import Link from "next/link";
 
 export default async function ProductHighlight({ slice }: SliceComponentProps<Content.ProductHighlightSlice>) {
   // 1. 根据 Prismic 填写的 handle 去拿 Shopify 数据
@@ -45,12 +46,15 @@ export default async function ProductHighlight({ slice }: SliceComponentProps<Co
             )}
           </div>
 
-          <button className="group relative px-8 py-3 border border-white overflow-hidden transition-all">
+          <Link
+            href={`/product/${product.handle}`}
+            className="group relative inline-flex px-8 py-3 border border-white overflow-hidden transition-all"
+          >
             <span className="relative z-10 group-hover:text-black transition-colors font-bold uppercase">
               Buy Now _
             </span>
             <div className="absolute inset-0 bg-white translate-y-[101%] group-hover:translate-y-0 transition-transform duration-300" />
-          </button>
+          </Link>
         </div>
 
         {/* 右侧：Shopify 真实图片 */}

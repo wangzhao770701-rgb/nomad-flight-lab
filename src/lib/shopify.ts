@@ -46,7 +46,7 @@ export async function shopifyFetch<T>({
   variables
 }: {
   query: string;
-  variables?: any;
+  variables?: Record<string, unknown>;
 }): Promise<{ data: T } | never> {
   
   const endpoint = `https://${domain}/api/2024-01/graphql.json`;
