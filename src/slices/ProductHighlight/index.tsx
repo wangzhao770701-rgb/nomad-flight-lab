@@ -65,6 +65,8 @@ export default async function ProductHighlight({ slice }: SliceComponentProps<Co
               alt={mainImage.altText || product.title}
               fill
               className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+              placeholder="blur"
+              blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMTExMTFiIi8+PC9zdmc+"
             />
           ) : (
             <div className="text-zinc-700">NO IMAGE</div>

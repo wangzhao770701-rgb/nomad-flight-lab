@@ -2,34 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import CartSidebar from '@/component/CartSidebar';
 import { Product } from '@/lib/shopify';
 import { useCartStore } from '@/store/useCartStore';
-
-function CartButtonIcon({ totalItems }: { totalItems: number }) {
-  const hasItems = totalItems > 0;
-
-  return (
-    <div className="relative flex h-16 w-16 items-center justify-center rounded-[24px] border border-zinc-800 bg-zinc-950/90 shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
-      <div className="relative h-10 w-10">
-        <div className="absolute inset-x-1 bottom-1 h-5 rounded-[10px] border-2 border-white/90 bg-zinc-950" />
-        <div className="absolute left-2 top-0 h-3 w-5 rounded-t-full border-2 border-b-0 border-white/60" />
-        <div className="absolute bottom-0 left-1 h-2.5 w-2.5 rounded-full border border-white/70 bg-black" />
-        <div className="absolute bottom-0 right-1 h-2.5 w-2.5 rounded-full border border-white/70 bg-black" />
-        {hasItems ? (
-          <>
-            <div className="absolute left-[9px] top-[15px] h-2.5 w-2.5 rounded-sm bg-blue-400" />
-            <div className="absolute left-[17px] top-[13px] h-3 w-3 rounded-full bg-pink-400" />
-            <div className="absolute left-[25px] top-[16px] h-2.5 w-2.5 rotate-12 rounded-sm bg-emerald-400" />
-          </>
-        ) : null}
-      </div>
-      <div className="absolute -bottom-1 -right-1 flex h-6 min-w-6 items-center justify-center rounded-full border border-black bg-white px-1 text-[10px] font-black text-black">
-        {totalItems}
-      </div>
-    </div>
-  );
-}
 
 export default function ProductDetails({ 
   product, 
@@ -40,9 +14,7 @@ export default function ProductDetails({
 }) {
   const variants = product?.variants?.edges || [];
   const [selectedVariant, setSelectedVariant] = useState(variants[0]?.node);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const { items, addItem } = useCartStore();
-  const totalItems = items.reduce((total, item) => total + item.quantity, 0);
+  const { addItem } = useCartStore();
 
   // 1. 处理选择逻辑并触发回调
   const handleSelect = (variant: Product['variants']['edges'][number]['node']) => {
@@ -73,57 +45,31 @@ export default function ProductDetails({
       quantity: 1,
       currencyCode: selectedVariant.price.currencyCode || 'USD',
     });
-    setIsCartOpen(true);
+    
+    // 我们现在不需要在这里控制购物车侧边栏了，因为全局的 Navbar 内部有 CartSidebar
+    // 可以派发一个自定义事件让 Navbar 知道要打开侧边栏
+    window.dispatchEvent(new CustomEvent('open-cart'));
   };
 
   return (
     <>
-      <CartSidebar isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
       <div
         className="flex w-full max-w-2xl flex-col py-2"
         style={{ WebkitTapHighlightColor: 'transparent' }}
       >
-        <div className="mb-8 border-b border-zinc-900 pb-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-[0.35em] text-zinc-500"
-            >
-              <Link href="/" className="transition-colors hover:text-white">
-                Home
-              </Link>
-              <span className="text-zinc-700">/</span>
-              <span>Product</span>
-              <span className="text-zinc-700">/</span>
-              <span className="text-white">{product.title}</span>
-            </nav>
-            <button
-              type="button"
-              onClick={() => setIsCartOpen(true)}
-              aria-label={`打开购物车，当前 ${totalItems} 件商品`}
-              className="group self-end rounded-[28px] touch-manipulation transition-transform hover:-translate-y-0.5 active:scale-95 md:self-start"
-            >
-              <CartButtonIcon totalItems={totalItems} />
-            </button>
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-[24px] border border-zinc-900 bg-zinc-950/60 px-4 py-4">
-              <div className="text-[9px] font-mono uppercase tracking-[0.35em] text-zinc-600">
-                Price
-              </div>
-              <div className="mt-2 text-sm font-mono uppercase tracking-[0.2em] text-white">
-                {formattedPrice}
-              </div>
-            </div>
-            <div className="rounded-[24px] border border-zinc-900 bg-zinc-950/60 px-4 py-4">
-              <div className="text-[9px] font-mono uppercase tracking-[0.35em] text-zinc-600">
-                Url
-              </div>
-              <div className="mt-2 break-all text-sm font-mono text-zinc-300">
-                /product/{product.handle}
-              </div>
-            </div>
-          </div>
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-start">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-[0.35em] text-zinc-500"
+          >
+            <Link href="/" className="transition-colors hover:text-white">
+              Home
+            </Link>
+            <span className="text-zinc-700">/</span>
+            <span>Product</span>
+            <span className="text-zinc-700">/</span>
+            <span className="text-white">{product.title}</span>
+          </nav>
         </div>
         <h1 className="text-5xl md:text-6xl font-black uppercase italic tracking-tighter mb-4 leading-none">
           {product.title}

@@ -29,6 +29,9 @@ const CartSidebar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
   const currencyCode = items[0]?.currencyCode || 'USD';
 
   useEffect(() => {
+    gsap.ticker.fps(60);
+    gsap.set(sidebarRef.current, { willChange: 'transform' });
+    gsap.set(overlayRef.current, { willChange: 'opacity' });
     if (isOpen) {
       gsap.to(sidebarRef.current, { x: 0, duration: 0.5, ease: "expo.out" });
       gsap.to(overlayRef.current, { opacity: 1, display: 'block', duration: 0.3 });
