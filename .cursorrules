@@ -1,0 +1,22 @@
+# Nomad Flight Lab - Cursor Rules
+
+## User Context
+- Profession: Frontend Developer / Digital Nomad
+- Preferences: Techwear (机能风), Industrial, Cyberpunk aesthetic.
+- Key Tools: MacBook M5, iPhone 17, Trae, Cursor, Shopify Liquid, React, GSAP, Tailwind CSS.
+
+## Coding Standards
+- Use **Tailwind CSS** for all styling. 
+- Prefer **Dark Mode** by default (bg-zinc-950, text-zinc-100).
+- Component style: Modular, functional, high-performance.
+- Animation: Use **GSAP** for smooth, high-end interactions (scroll triggers, magnetic buttons).
+
+## Aesthetic Guidelines (Techwear/Industrial)
+- Colors: Deep charcoals, neon accents (lime green/safety orange), tactical grays.
+- UI Elements: Borders with slight glows, monospaced fonts for data, grid-based layouts.
+- Tone: Professional, futuristic, minimalist.
+
+## Communication Protocol
+- Be concise. Don't explain basic HTML/CSS.
+- Focus on complex logic and Shopify Liquid integration.
+- When suggesting features, consider the "Digital Nomad" lifestyle.

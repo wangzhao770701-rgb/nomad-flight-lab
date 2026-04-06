@@ -8,17 +8,27 @@ export default function InteractiveHeroClient({ slice }: { slice: Content.HeroSl
   const containerRef = useRef<HTMLDivElement>(null);
   const reticleRef = useRef<HTMLDivElement>(null);
   const paramsRef = useRef<HTMLDivElement>(null);
-  
+
   const [reticleState, setReticleState] = useState<"default" | "info" | "product">("default");
+  const [isDesktopPointer, setIsDesktopPointer] = useState(false);
   
   // 预设参数，用于文字干扰动画
   const defaultParams = ["#TC-V2.4", "Ti-6Al-4V", "24kN"];
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setIsDesktopPointer(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
     const container = containerRef.current;
     const reticle = reticleRef.current;
-    if (!container || !reticle) return;
+    if (!container || !reticle || !isDesktopPointer) return;
 
     // 隐藏原生光标
     container.style.cursor = "none";
@@ -54,7 +64,7 @@ export default function InteractiveHeroClient({ slice }: { slice: Content.HeroSl
       container.removeEventListener("mouseenter", onMouseEnter);
       container.style.cursor = "auto";
     };
-  }, []);
+  }, [isDesktopPointer]);
 
   // 准星状态样式映射
   const getReticleStyle = () => {
@@ -102,12 +112,13 @@ export default function InteractiveHeroClient({ slice }: { slice: Content.HeroSl
   };
 
   return (
-    <section 
+      <section
       ref={containerRef}
-      className="relative flex h-screen w-full flex-col overflow-hidden bg-zinc-950 border border-slate-800"
+        className="relative flex min-h-[85svh] sm:min-h-screen w-full flex-col overflow-x-clip overflow-y-hidden bg-zinc-950 border-y border-slate-800"
     >
       {/* --- 全局准星 Reticle (四个角括号样式) --- */}
-      <div 
+      {isDesktopPointer ? (
+      <div
         ref={reticleRef}
         className={`pointer-events-none fixed top-0 left-0 z-50 h-10 w-10 transition-all duration-300 ease-out opacity-0 flex items-center justify-center ${getReticleStyle()}`}
       >
@@ -117,6 +128,7 @@ export default function InteractiveHeroClient({ slice }: { slice: Content.HeroSl
         <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-current" />
         <div className={`h-1 w-1 rounded-full ${reticleState === 'product' ? 'bg-[#00FF41]' : 'bg-white/50'}`} />
       </div>
+      ) : null}
 
       {/* ================= 全屏背景与覆盖层 ================= */}
       {/* 1. 高清机能风挂件主图 (全屏背景) */}
@@ -134,20 +146,20 @@ export default function InteractiveHeroClient({ slice }: { slice: Content.HeroSl
 
       {/* ================= HUD 元素 ================= */}
       {/* 顶部 Logo */}
-      <div className="absolute top-10 left-10 z-20 pointer-events-none">
-        <h2 className="text-xl font-mono font-black uppercase tracking-[0.3em] text-white/90 drop-shadow-md">
+      <div className="absolute top-5 left-4 sm:top-8 sm:left-8 md:top-10 md:left-10 z-20 pointer-events-none">
+        <h2 className="text-sm sm:text-base md:text-xl font-mono font-black uppercase tracking-[0.2em] sm:tracking-[0.3em] text-white/90 drop-shadow-md">
           [ SYSTEM_ARCHIVE ]
         </h2>
       </div>
 
       {/* 右下角参数标签与按钮 */}
-      <div className="absolute bottom-10 right-10 z-20 flex flex-col items-end gap-4">
-        <div className="text-[11px] font-mono text-[#00FF41] uppercase tracking-[0.3em] bg-black/60 px-4 py-2 border border-[#00FF41]/30 backdrop-blur-md">
+      <div className="absolute bottom-5 right-4 sm:bottom-8 sm:right-8 md:bottom-10 md:right-10 z-20 flex flex-col items-end gap-2 sm:gap-4">
+        <div className="text-[10px] sm:text-[11px] font-mono text-[#00FF41] uppercase tracking-[0.2em] sm:tracking-[0.3em] bg-black/60 px-3 py-1.5 sm:px-4 sm:py-2 border border-[#00FF41]/30 backdrop-blur-md">
           [OBJECT_REF: Ti-V2]
         </div>
-        <button className="group relative h-12 px-8 flex items-center justify-center overflow-hidden border border-white/50 bg-white/10 hover:border-white transition-all backdrop-blur-md">
+        <button className="group relative h-10 sm:h-12 px-5 sm:px-8 flex items-center justify-center overflow-hidden border border-white/50 bg-white/10 hover:border-white transition-all backdrop-blur-md">
           <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
-          <span className="relative z-10 text-xs font-mono font-bold tracking-[0.2em] text-white uppercase">
+          <span className="relative z-10 text-[10px] sm:text-xs font-mono font-bold tracking-[0.15em] sm:tracking-[0.2em] text-white uppercase">
             SYSTEM_READY _
           </span>
         </button>
@@ -155,21 +167,25 @@ export default function InteractiveHeroClient({ slice }: { slice: Content.HeroSl
 
       {/* ================= 左侧：信息区交互 (1/3 区域) ================= */}
       {/* 仅用于捕捉鼠标事件的热区 */}
-      <div 
+      <div
         className="absolute top-0 left-0 h-full w-[33%] z-10"
         onMouseEnter={() => {
+          if (!isDesktopPointer) return;
           setReticleState("info");
           triggerScramble();
         }}
-        onMouseLeave={() => setReticleState("default")}
+        onMouseLeave={() => {
+          if (!isDesktopPointer) return;
+          setReticleState("default");
+        }}
       />
 
       {/* 实际渲染的数据流面板，根据 reticleState 显示隐藏 */}
-      <div 
-        className={`absolute top-1/2 -translate-y-1/2 left-10 z-10 flex flex-col gap-8 w-80 bg-zinc-950/80 p-8 backdrop-blur-md border border-slate-800 transition-opacity duration-500 pointer-events-none ${reticleState === 'info' ? 'opacity-100' : 'opacity-0'}`}
+      <div
+        className={`absolute z-10 flex flex-col gap-5 sm:gap-8 w-[calc(100%-2rem)] max-w-sm sm:w-80 bg-zinc-950/80 p-4 sm:p-8 backdrop-blur-md border border-slate-800 transition-opacity duration-500 pointer-events-none left-4 sm:left-8 md:left-10 ${isDesktopPointer ? "top-1/2 -translate-y-1/2" : "bottom-5"} ${!isDesktopPointer || reticleState === "info" ? "opacity-100" : "opacity-0"}`}
       >
         <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-mono font-black tracking-tighter uppercase text-white leading-[1.1]">
+          <h1 className="text-xl sm:text-3xl font-mono font-black tracking-tighter uppercase text-white leading-[1.1]">
             {slice?.primary?.main_title || "[ TACTICAL_CARABINER ]"}
           </h1>
         </div>
@@ -194,10 +210,16 @@ export default function InteractiveHeroClient({ slice }: { slice: Content.HeroSl
       </div>
 
       {/* ================= 中间/右侧：产品核心交互热区 ================= */}
-      <div 
+      <div
         className="absolute top-0 right-0 h-full w-[67%] z-10"
-        onMouseEnter={() => setReticleState("product")}
-        onMouseLeave={() => setReticleState("default")}
+        onMouseEnter={() => {
+          if (!isDesktopPointer) return;
+          setReticleState("product");
+        }}
+        onMouseLeave={() => {
+          if (!isDesktopPointer) return;
+          setReticleState("default");
+        }}
       />
 
     </section>

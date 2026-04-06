@@ -205,38 +205,55 @@ type HeroSliceVariation = HeroSliceDefault;
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
 
 /**
+ * Item in *ProductHighlight → Default → Primary → Producthandle*
+ */
+export interface ProductHighlightSliceDefaultPrimaryProductHandleItem {
+  /**
+   * Handle field in *ProductHighlight → Default → Primary → Producthandle*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_highlight.default.primary.product_handle[].handle
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  handle: prismic.KeyTextField;
+
+  /**
+   * Description field in *ProductHighlight → Default → Primary → Producthandle*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_highlight.default.primary.product_handle[].description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+
+  /**
+   * Link field in *ProductHighlight → Default → Primary → Producthandle*
+   *
+   * - **Field Type**: Link
+   * - **Placeholder**: *None*
+   * - **API ID Path**: product_highlight.default.primary.product_handle[].link
+   * - **Documentation**: https://prismic.io/docs/fields/link
+   */
+  link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Primary content in *ProductHighlight → Default → Primary*
  */
 export interface ProductHighlightSliceDefaultPrimary {
   /**
-   * Title field in *ProductHighlight → Default → Primary*
+   * Producthandle field in *ProductHighlight → Default → Primary*
    *
-   * - **Field Type**: Text
+   * - **Field Type**: Group
    * - **Placeholder**: *None*
-   * - **API ID Path**: product_highlight.default.primary.title
-   * - **Documentation**: https://prismic.io/docs/fields/text
+   * - **API ID Path**: product_highlight.default.primary.product_handle[]
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
    */
-  title: prismic.KeyTextField;
-
-  /**
-   * Product Handle field in *ProductHighlight → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: product_highlight.default.primary.product_handle
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  product_handle: prismic.KeyTextField;
-
-  /**
-   * description field in *ProductHighlight → Default → Primary*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: product_highlight.default.primary.description
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  description: prismic.RichTextField;
+  product_handle: prismic.GroupField<
+    Simplify<ProductHighlightSliceDefaultPrimaryProductHandleItem>
+  >;
 }
 
 /**
@@ -299,6 +316,7 @@ declare module "@prismicio/client" {
       HeroSliceVariation,
       HeroSliceDefault,
       ProductHighlightSlice,
+      ProductHighlightSliceDefaultPrimaryProductHandleItem,
       ProductHighlightSliceDefaultPrimary,
       ProductHighlightSliceVariation,
       ProductHighlightSliceDefault,

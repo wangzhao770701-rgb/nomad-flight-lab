@@ -28,6 +28,7 @@ export interface Product {
         availableForSale: boolean;
         image?: {
           url: string;
+          altText?: string | null;
         };
         price: {
           amount: string;
