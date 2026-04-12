@@ -5,6 +5,8 @@ export interface Product {
   handle: string;    // 这个是 URL 里的名字，比如 "ma1-flight-jacket"
   title: string;     // 名字
   description: string; // 描述
+  /** Shopify `descriptionHtml` when queried; used for tactical detail panel. */
+  descriptionHtml?: string | null;
   images: {
     nodes: { node: { url: string; altText?: string | undefined; }; }[];
     edges: {
@@ -83,7 +85,7 @@ export async function getProducts(): Promise<Product[]> {
   // 这就是 GraphQL 查询语句，语法很像 JSON，但它是用来“要货”的
   const query = `
     query getProducts {
-      products(first: 10) {
+      products(first: 24) {
         edges {
           node {
             id

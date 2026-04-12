@@ -43,6 +43,16 @@ body {
   }
 }
 
+@keyframes crt-jitter {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.5px);
+  }
+}
+
 /* 选中文本颜色优化 */
 ::selection {
   background: #0070f3;

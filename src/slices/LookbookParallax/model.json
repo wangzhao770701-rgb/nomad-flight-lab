@@ -1,0 +1,78 @@
+{
+  "id": "lookbook_parallax",
+  "type": "SharedSlice",
+  "name": "LookbookParallax",
+  "description": "LookbookParallax",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Image",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "unit_code": {
+          "type": "Text",
+          "config": {
+            "label": "unit_code",
+            "placeholder": ""
+          }
+        },
+        "coordinates": {
+          "type": "Text",
+          "config": {
+            "label": "coordinates",
+            "placeholder": ""
+          }
+        },
+        "data_speed": {
+          "type": "Number",
+          "config": {
+            "label": "data_speed",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Image",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "unit_code": {
+          "type": "Text",
+          "config": {
+            "label": "unit_code",
+            "placeholder": ""
+          }
+        },
+        "coordinates": {
+          "type": "Text",
+          "config": {
+            "label": "coordinates",
+            "placeholder": ""
+          }
+        },
+        "data_speed": {
+          "type": "Number",
+          "config": {
+            "label": "data_speed",
+            "placeholder": ""
+          }
+        }
+      }
+    }
+  ]
+}

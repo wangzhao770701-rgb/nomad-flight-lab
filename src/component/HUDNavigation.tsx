@@ -58,38 +58,50 @@ export default function HUDNavigation() {
       <header className="fixed inset-x-0 top-0 z-50 flex h-20 items-center justify-between border-b border-white/5 bg-black/40 px-6 backdrop-blur-xl transition-all duration-300 supports-[backdrop-filter]:bg-black/20">
         
         {/* 左侧：硬核 Logo */}
-        <Link 
-          href="/" 
-          className="group flex items-center gap-3 transition-opacity hover:opacity-80"
+        <Link
+          href="/"
+          className="group flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80 sm:gap-3"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/80 shadow-[inset_0_0_20px_rgba(0,0,0,0.8)] transition-all group-hover:border-blue-500/50">
             <div className="h-3 w-3 border-2 border-white/90 group-hover:border-blue-400 group-hover:shadow-[0_0_10px_rgba(96,165,250,0.5)]" />
           </div>
-          <div className="flex flex-col">
+          <div className="hidden min-w-0 flex-col sm:flex">
             <span className="text-[10px] font-mono uppercase tracking-[0.4em] text-blue-500">
               Database_
             </span>
-            <span className="text-sm font-black uppercase tracking-[0.1em] text-white">
+            <span className="truncate text-sm font-black uppercase tracking-[0.1em] text-white">
               [SYSTEM_ARCHIVE]
             </span>
           </div>
         </Link>
 
-        {/* 右侧：等宽菜单 & 购物车 */}
-        <div className="flex items-center gap-6">
-          <nav className="hidden md:flex items-center gap-6">
-            {['Equipments', 'Materials', 'Intel'].map((item) => (
-              <Link
-                key={item}
-                href="#"
-                className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 transition-colors hover:text-white"
-              >
-                {item}
-              </Link>
-            ))}
+        {/* 右侧：等宽菜单 & 购物车 — 无下拉，直链 */}
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-3 sm:gap-6 md:flex-none">
+          <nav
+            className="flex max-w-[min(100%,calc(100vw-8.5rem))] items-center gap-3 overflow-x-auto pb-0.5 [-webkit-overflow-scrolling:touch] sm:max-w-none md:gap-5"
+            aria-label="Primary"
+          >
+            <Link
+              href="/archive"
+              className="shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 transition-colors hover:text-cyan-400/90 sm:text-[11px] sm:tracking-[0.22em]"
+            >
+              [ 01_ARCHIVE ]
+            </Link>
+            <Link
+              href="/system"
+              className="shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 transition-colors hover:text-cyan-400/90 sm:text-[11px] sm:tracking-[0.22em]"
+            >
+              [ 02_SYSTEM ]
+            </Link>
+            <Link
+              href="/support"
+              className="shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 transition-colors hover:text-cyan-400/90 sm:text-[11px] sm:tracking-[0.22em]"
+            >
+              [ 03_SUPPORT ]
+            </Link>
           </nav>
-          
-          <div className="h-6 w-px bg-zinc-800 hidden md:block" />
+
+          <div className="hidden h-6 w-px shrink-0 bg-zinc-800 sm:block" />
 
           <HUDCartButton 
             totalItems={totalItems} 

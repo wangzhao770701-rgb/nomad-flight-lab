@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default async function ProductGrid({ slice }: SliceComponentProps<Content.ProductHighlightSlice>) {
-  const entries = slice.primary.product_handle ?? [];
+  const rawHandles = slice.primary.product_handle;
+  const entries = Array.isArray(rawHandles) ? rawHandles : [];
 
   const productData = await Promise.all(
     entries.map(async (entry) => {
@@ -44,7 +45,7 @@ export default async function ProductGrid({ slice }: SliceComponentProps<Content
       </div>
 
       {/* 与早期 slice 一致：横向一排大卡 + 溢出滚动，移动端卡片宽度随屏宽留出边距 */}
-      <div className="flex overflow-x-auto overscroll-x-contain snap-x snap-mandatory gap-4 sm:gap-5 scroll-smooth pb-10 pl-4 pr-4 sm:pl-8 sm:pr-8 [-webkit-overflow-scrolling:touch]">
+      <div className="product-slide-scroller flex overflow-x-auto overscroll-x-contain snap-x snap-mandatory gap-4 sm:gap-5 scroll-smooth pb-10 pl-4 pr-4 sm:pl-8 sm:pr-8 [-webkit-overflow-scrolling:touch]">
         {rows.map(({ entry, product }, index) => {
           const mainImage = product?.images.edges[0]?.node;
           const handle = entry.handle!.trim();
@@ -108,10 +109,19 @@ export default async function ProductGrid({ slice }: SliceComponentProps<Content
           );
 
           const cardClass =
-            "block h-full min-h-0 outline-none rounded-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+            "product-slide-item block h-full min-h-0 outline-none rounded-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+
+          const lookbookUnit = `[${handle.toUpperCase().replace(/-/g, "_")}]`;
+          const lookbookCoords = `X:${(114.22 + index * 4.17).toFixed(2)}  Y:${(28.04 - index * 1.33).toFixed(2)}`;
 
           return (
-            <Link key={`${handle}-${index}`} href={`/product/${handle}`} className={cardClass}>
+            <Link
+              key={`${handle}-${index}`}
+              href={`/product/${handle}`}
+              className={cardClass}
+              data-lookbook-unit={lookbookUnit}
+              data-lookbook-coords={lookbookCoords}
+            >
               {card}
             </Link>
           );

@@ -69,7 +69,10 @@ type ContentRelationshipFieldWithData<
   >;
 }[Exclude<TCustomType[number], string>["id"]];
 
-type HomePageDocumentDataSlicesSlice = HeroSlice | ProductHighlightSlice;
+type HomePageDocumentDataSlicesSlice =
+  | LookbookParallaxSlice
+  | HeroSlice
+  | ProductHighlightSlice;
 
 /**
  * Content for homeapge documents
@@ -205,6 +208,126 @@ type HeroSliceVariation = HeroSliceDefault;
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
 
 /**
+ * Primary content in *LookbookParallax → Default → Primary*
+ */
+export interface LookbookParallaxSliceDefaultPrimary {
+  /**
+   * Image field in *LookbookParallax → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lookbook_parallax.default.primary.image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * unit_code field in *LookbookParallax → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lookbook_parallax.default.primary.unit_code
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  unit_code: prismic.KeyTextField;
+
+  /**
+   * coordinates field in *LookbookParallax → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lookbook_parallax.default.primary.coordinates
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  coordinates: prismic.KeyTextField;
+
+  /**
+   * data_speed field in *LookbookParallax → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lookbook_parallax.default.primary.data_speed
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  data_speed: prismic.NumberField;
+}
+
+/**
+ * Item in *LookbookParallax → Default → Items*
+ */
+export interface LookbookParallaxSliceDefaultItem {
+  /**
+   * Image field in *LookbookParallax → Default → Items*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lookbook_parallax.default.items[].image
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * unit_code field in *LookbookParallax → Default → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lookbook_parallax.default.items[].unit_code
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  unit_code: prismic.KeyTextField;
+
+  /**
+   * coordinates field in *LookbookParallax → Default → Items*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lookbook_parallax.default.items[].coordinates
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  coordinates: prismic.KeyTextField;
+
+  /**
+   * data_speed field in *LookbookParallax → Default → Items*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: lookbook_parallax.default.items[].data_speed
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  data_speed: prismic.NumberField;
+}
+
+/**
+ * Default variation for LookbookParallax Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LookbookParallaxSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<LookbookParallaxSliceDefaultPrimary>,
+  Simplify<LookbookParallaxSliceDefaultItem>
+>;
+
+/**
+ * Slice variation for *LookbookParallax*
+ */
+type LookbookParallaxSliceVariation = LookbookParallaxSliceDefault;
+
+/**
+ * LookbookParallax Shared Slice
+ *
+ * - **API ID**: `lookbook_parallax`
+ * - **Description**: LookbookParallax
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LookbookParallaxSlice = prismic.SharedSlice<
+  "lookbook_parallax",
+  LookbookParallaxSliceVariation
+>;
+
+/**
  * Item in *ProductHighlight → Default → Primary → Producthandle*
  */
 export interface ProductHighlightSliceDefaultPrimaryProductHandleItem {
@@ -315,6 +438,11 @@ declare module "@prismicio/client" {
       HeroSliceDefaultPrimary,
       HeroSliceVariation,
       HeroSliceDefault,
+      LookbookParallaxSlice,
+      LookbookParallaxSliceDefaultPrimary,
+      LookbookParallaxSliceDefaultItem,
+      LookbookParallaxSliceVariation,
+      LookbookParallaxSliceDefault,
       ProductHighlightSlice,
       ProductHighlightSliceDefaultPrimaryProductHandleItem,
       ProductHighlightSliceDefaultPrimary,

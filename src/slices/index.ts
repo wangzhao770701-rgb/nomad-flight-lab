@@ -4,5 +4,6 @@ import dynamic from "next/dynamic";
 
 export const components = {
   hero: dynamic(() => import("./Hero")),
+  lookbook_parallax: dynamic(() => import("./LookbookParallax")),
   product_highlight: dynamic(() => import("./ProductHighlight")),
 };
