@@ -29,7 +29,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} flex min-h-dvh flex-col antialiased`}
       >
-        <HUDNavigation />
+        <HUDNavigation/>
         <main className="flex-1 pt-20">{children}</main>
         <SiteFooter />
       </body>
