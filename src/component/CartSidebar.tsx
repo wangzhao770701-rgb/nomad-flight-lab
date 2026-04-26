@@ -1,8 +1,8 @@
 "use client"; // Next.js 必须声明
 
-import React, { useRef, useEffect } from 'react';
-import { gsap } from 'gsap';
-import { useCartStore } from '../store/useCartStore';
+import React, { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { useCartStore } from "../store/useCartStore";
 
 const CartIllustration = ({ hasItems }: { hasItems: boolean }) => (
   <div className="relative h-16 w-16">
@@ -23,23 +23,60 @@ const CartIllustration = ({ hasItems }: { hasItems: boolean }) => (
 const CartSidebar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   const sidebarRef = useRef(null);
   const overlayRef = useRef(null);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
   const { items, incrementItem, decrementItem, removeItem } = useCartStore();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const currencyCode = items[0]?.currencyCode || 'USD';
+  const currencyCode = items[0]?.currencyCode || "USD";
 
   useEffect(() => {
     gsap.ticker.fps(60);
-    gsap.set(sidebarRef.current, { willChange: 'transform' });
-    gsap.set(overlayRef.current, { willChange: 'opacity' });
+    gsap.set(sidebarRef.current, { willChange: "transform" });
+    gsap.set(overlayRef.current, { willChange: "opacity" });
     if (isOpen) {
       gsap.to(sidebarRef.current, { x: 0, duration: 0.5, ease: "expo.out" });
-      gsap.to(overlayRef.current, { opacity: 1, display: 'block', duration: 0.3 });
+      gsap.to(overlayRef.current, { opacity: 1, display: "block", duration: 0.3 });
     } else {
-      gsap.to(sidebarRef.current, { x: '100%', duration: 0.4, ease: "power2.in" });
-      gsap.to(overlayRef.current, { opacity: 0, display: 'none', duration: 0.3 });
+      gsap.to(sidebarRef.current, { x: "100%", duration: 0.4, ease: "power2.in" });
+      gsap.to(overlayRef.current, { opacity: 0, display: "none", duration: 0.3 });
     }
   }, [isOpen]);
+
+  const handleCheckout = async () => {
+    if (isCheckingOut || items.length === 0) return;
+
+    setIsCheckingOut(true);
+    try {
+      const lineItems = items.map((item) => ({
+        variantId: item.id,
+        quantity: item.quantity,
+      }));
+
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lineItems }),
+      });
+
+      const data = (await response.json()) as {
+        checkoutUrl?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !data.checkoutUrl) {
+        console.error("[Checkout] Failed:", data.error || "No checkout URL returned.");
+        alert("Unable to start checkout. Please try again.");
+        return;
+      }
+
+      window.location.href = data.checkoutUrl;
+    } catch (error) {
+      console.error("[Checkout] Unexpected error:", error);
+      alert("Unable to start checkout. Please try again.");
+    } finally {
+      setIsCheckingOut(false);
+    }
+  };
 
   return (
     <>
@@ -64,7 +101,7 @@ const CartSidebar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
                   Cart Status
                 </p>
                 <h2 className="mt-2 text-2xl font-black uppercase tracking-tight text-white">
-                  {totalItems === 0 ? 'Empty Cart' : `${totalItems} Items Ready`}
+                  {totalItems === 0 ? "Empty Cart" : `${totalItems} Items Ready`}
                 </h2>
               </div>
             </div>
@@ -89,8 +126,8 @@ const CartSidebar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
                 Total Price
               </div>
               <div className="mt-2 text-lg font-black text-white">
-                {new Intl.NumberFormat('en-US', {
-                  style: 'currency',
+                {new Intl.NumberFormat("en-US", {
+                  style: "currency",
                   currency: currencyCode,
                 }).format(totalPrice)}
               </div>
@@ -105,7 +142,7 @@ const CartSidebar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
                   Cart Is Empty
                 </p>
                 <p className="mt-3 max-w-[240px] text-sm leading-6 text-zinc-500">
-                  先去挑一点喜欢的装备，加入之后这里会变得热闹起来。
+                  Pick your favorite gear first. Added products will appear here.
                 </p>
               </div>
             ) : (
@@ -121,8 +158,8 @@ const CartSidebar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
                         Unit Price
                       </p>
                       <p className="mt-1 text-sm font-mono text-zinc-300">
-                        {new Intl.NumberFormat('en-US', {
-                          style: 'currency',
+                        {new Intl.NumberFormat("en-US", {
+                          style: "currency",
                           currency: item.currencyCode || currencyCode,
                         }).format(item.price)}
                       </p>
@@ -162,8 +199,8 @@ const CartSidebar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
                         Subtotal
                       </p>
                       <p className="mt-1 text-sm font-black text-white">
-                        {new Intl.NumberFormat('en-US', {
-                          style: 'currency',
+                        {new Intl.NumberFormat("en-US", {
+                          style: "currency",
                           currency: item.currencyCode || currencyCode,
                         }).format(item.price * item.quantity)}
                       </p>
@@ -177,9 +214,11 @@ const CartSidebar = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
 
         <button
           type="button"
+          onClick={handleCheckout}
+          disabled={items.length === 0 || isCheckingOut}
           className="mt-6 touch-manipulation rounded-full bg-white py-4 font-black uppercase tracking-[0.2em] text-black transition-all hover:bg-zinc-200 active:scale-[0.98]"
         >
-          Initiate Checkout / 确认结算
+          {isCheckingOut ? "Creating Checkout..." : "Initiate Checkout"}
         </button>
       </div>
     </>

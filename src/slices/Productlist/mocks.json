@@ -1,0 +1,14 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"row_num": {
+				"__TYPE__": "FieldContent",
+				"value": "2",
+				"type": "Number"
+			}
+		},
+		"items": []
+	}
+]

@@ -1,0 +1,26 @@
+{
+  "id": "productlist",
+  "type": "SharedSlice",
+  "name": "Productlist",
+  "description": "Productlist",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "row_num": {
+          "type": "Number",
+          "config": {
+            "label": "row_num",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

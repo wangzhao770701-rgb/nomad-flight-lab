@@ -65,3 +65,55 @@ body {
     background-attachment: fixed;
   }
 }
+
+/* ─── RichText scroll-reveal ──────────────────────────────────────────────────
+   原理：
+   • 父容器 .rich-text-reveal 初始无样式，由 IntersectionObserver 切换
+     data-reveal 属性值（"hidden" → "visible"）。
+   • 所有 .rich-text-child 默认处于"隐藏"态：下移 + 模糊 + 透明。
+   • 父容器变为 visible 后，子元素过渡到正常态。
+   • 用 nth-child 偏移 --delay 实现段落交错入场，最多支持 20 个块。
+   ──────────────────────────────────────────────────────────────────────────── */
+.rich-text-child {
+  will-change: transform, filter, opacity;
+  transform: translateY(28px);
+  filter: blur(6px);
+  opacity: 0;
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    filter    0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity   0.52s ease-out;
+  transition-delay: var(--rich-reveal-delay, 0ms);
+}
+
+.rich-text-reveal[data-reveal="visible"] .rich-text-child {
+  transform: translateY(0);
+  filter: blur(0px);
+  opacity: 1;
+}
+
+/* 生成 20 档交错延迟（每档 80 ms） */
+.rich-text-reveal .rich-text-child:nth-child(1)  { --rich-reveal-delay:   0ms; }
+.rich-text-reveal .rich-text-child:nth-child(2)  { --rich-reveal-delay:  80ms; }
+.rich-text-reveal .rich-text-child:nth-child(3)  { --rich-reveal-delay: 160ms; }
+.rich-text-reveal .rich-text-child:nth-child(4)  { --rich-reveal-delay: 240ms; }
+.rich-text-reveal .rich-text-child:nth-child(5)  { --rich-reveal-delay: 320ms; }
+.rich-text-reveal .rich-text-child:nth-child(6)  { --rich-reveal-delay: 380ms; }
+.rich-text-reveal .rich-text-child:nth-child(7)  { --rich-reveal-delay: 440ms; }
+.rich-text-reveal .rich-text-child:nth-child(8)  { --rich-reveal-delay: 490ms; }
+.rich-text-reveal .rich-text-child:nth-child(9)  { --rich-reveal-delay: 530ms; }
+.rich-text-reveal .rich-text-child:nth-child(10) { --rich-reveal-delay: 565ms; }
+.rich-text-reveal .rich-text-child:nth-child(11) { --rich-reveal-delay: 595ms; }
+.rich-text-reveal .rich-text-child:nth-child(12) { --rich-reveal-delay: 620ms; }
+.rich-text-reveal .rich-text-child:nth-child(13) { --rich-reveal-delay: 640ms; }
+.rich-text-reveal .rich-text-child:nth-child(14) { --rich-reveal-delay: 660ms; }
+.rich-text-reveal .rich-text-child:nth-child(15) { --rich-reveal-delay: 675ms; }
+.rich-text-reveal .rich-text-child:nth-child(n+16) { --rich-reveal-delay: 690ms; }
+
+/* 移动端：降低模糊量，减轻 GPU 压力 */
+@media (max-width: 640px) {
+  .rich-text-child {
+    filter: blur(3px);
+    transform: translateY(18px);
+  }
+}

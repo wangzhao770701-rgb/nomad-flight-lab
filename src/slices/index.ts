@@ -6,4 +6,6 @@ export const components = {
   hero: dynamic(() => import("./Hero")),
   lookbook_parallax: dynamic(() => import("./LookbookParallax")),
   product_highlight: dynamic(() => import("./ProductHighlight")),
+  productlist: dynamic(() => import("./Productlist")),
+  rich_text: dynamic(() => import("./RichText")),
 };

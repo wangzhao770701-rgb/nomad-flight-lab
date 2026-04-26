@@ -137,7 +137,77 @@ export type HomePageDocument<Lang extends string = string> =
     Lang
   >;
 
-export type AllDocumentTypes = HomePageDocument;
+type SecondpageDocumentDataSlicesSlice =
+  | RichTextSlice
+  | ProductlistSlice
+  | ProductHighlightSlice
+  | LookbookParallaxSlice
+  | HeroSlice;
+
+/**
+ * Content for secondpage documents
+ */
+interface SecondpageDocumentData {
+  /**
+   * Slice Zone field in *secondpage*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: secondpage.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<SecondpageDocumentDataSlicesSlice>; /**
+   * Meta Title field in *secondpage*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: secondpage.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *secondpage*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: secondpage.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *secondpage*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: secondpage.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * secondpage document from Prismic
+ *
+ * - **API ID**: `secondpage`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type SecondpageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<SecondpageDocumentData>,
+    "secondpage",
+    Lang
+  >;
+
+export type AllDocumentTypes = HomePageDocument | SecondpageDocument;
 
 /**
  * Primary content in *Hero → Default → Primary*
@@ -253,45 +323,45 @@ export interface LookbookParallaxSliceDefaultPrimary {
 }
 
 /**
- * Item in *LookbookParallax → Default → Items*
+ * Primary content in *LookbookParallax → Items*
  */
 export interface LookbookParallaxSliceDefaultItem {
   /**
-   * Image field in *LookbookParallax → Default → Items*
+   * Image field in *LookbookParallax → Items*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
-   * - **API ID Path**: lookbook_parallax.default.items[].image
+   * - **API ID Path**: lookbook_parallax.items[].image
    * - **Documentation**: https://prismic.io/docs/fields/image
    */
   image: prismic.ImageField<never>;
 
   /**
-   * unit_code field in *LookbookParallax → Default → Items*
+   * unit_code field in *LookbookParallax → Items*
    *
    * - **Field Type**: Text
    * - **Placeholder**: *None*
-   * - **API ID Path**: lookbook_parallax.default.items[].unit_code
+   * - **API ID Path**: lookbook_parallax.items[].unit_code
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   unit_code: prismic.KeyTextField;
 
   /**
-   * coordinates field in *LookbookParallax → Default → Items*
+   * coordinates field in *LookbookParallax → Items*
    *
    * - **Field Type**: Text
    * - **Placeholder**: *None*
-   * - **API ID Path**: lookbook_parallax.default.items[].coordinates
+   * - **API ID Path**: lookbook_parallax.items[].coordinates
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   coordinates: prismic.KeyTextField;
 
   /**
-   * data_speed field in *LookbookParallax → Default → Items*
+   * data_speed field in *LookbookParallax → Items*
    *
    * - **Field Type**: Number
    * - **Placeholder**: *None*
-   * - **API ID Path**: lookbook_parallax.default.items[].data_speed
+   * - **API ID Path**: lookbook_parallax.items[].data_speed
    * - **Documentation**: https://prismic.io/docs/fields/number
    */
   data_speed: prismic.NumberField;
@@ -409,6 +479,96 @@ export type ProductHighlightSlice = prismic.SharedSlice<
   ProductHighlightSliceVariation
 >;
 
+/**
+ * Primary content in *Productlist → Default → Primary*
+ */
+export interface ProductlistSliceDefaultPrimary {
+  /**
+   * row_num field in *Productlist → Default → Primary*
+   *
+   * - **Field Type**: Number
+   * - **Placeholder**: *None*
+   * - **API ID Path**: productlist.default.primary.row_num
+   * - **Documentation**: https://prismic.io/docs/fields/number
+   */
+  row_num: prismic.NumberField;
+}
+
+/**
+ * Default variation for Productlist Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductlistSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ProductlistSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *Productlist*
+ */
+type ProductlistSliceVariation = ProductlistSliceDefault;
+
+/**
+ * Productlist Shared Slice
+ *
+ * - **API ID**: `productlist`
+ * - **Description**: Productlist
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductlistSlice = prismic.SharedSlice<
+  "productlist",
+  ProductlistSliceVariation
+>;
+
+/**
+ * Primary content in *RichText → Default → Primary*
+ */
+export interface RichTextSliceDefaultPrimary {
+  /**
+   * text field in *RichText → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: rich_text.default.primary.text
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  text: prismic.RichTextField;
+}
+
+/**
+ * Default variation for RichText Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type RichTextSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<RichTextSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *RichText*
+ */
+type RichTextSliceVariation = RichTextSliceDefault;
+
+/**
+ * RichText Shared Slice
+ *
+ * - **API ID**: `rich_text`
+ * - **Description**: RichText
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type RichTextSlice = prismic.SharedSlice<
+  "rich_text",
+  RichTextSliceVariation
+>;
+
 declare module "@prismicio/client" {
   interface CreateClient {
     (
@@ -433,6 +593,9 @@ declare module "@prismicio/client" {
       HomePageDocument,
       HomePageDocumentData,
       HomePageDocumentDataSlicesSlice,
+      SecondpageDocument,
+      SecondpageDocumentData,
+      SecondpageDocumentDataSlicesSlice,
       AllDocumentTypes,
       HeroSlice,
       HeroSliceDefaultPrimary,
@@ -448,6 +611,14 @@ declare module "@prismicio/client" {
       ProductHighlightSliceDefaultPrimary,
       ProductHighlightSliceVariation,
       ProductHighlightSliceDefault,
+      ProductlistSlice,
+      ProductlistSliceDefaultPrimary,
+      ProductlistSliceVariation,
+      ProductlistSliceDefault,
+      RichTextSlice,
+      RichTextSliceDefaultPrimary,
+      RichTextSliceVariation,
+      RichTextSliceDefault,
     };
   }
 }

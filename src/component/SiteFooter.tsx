@@ -2,11 +2,10 @@ import Link from "next/link";
 
 const SYS_VER = "1.0.2";
 
-const intelNav = [
-  { href: "/archive", label: "[ 01_ARCHIVE ]", hint: "档案库" },
-  { href: "/system", label: "[ 02_SYSTEM ]", hint: "系统" },
-  { href: "/support", label: "[ 03_SUPPORT ]", hint: "支持" },
-] as const;
+type FooterNavItem = {
+  href: string;
+  label: string;
+};
 
 function IconInstagram({ className }: { className?: string }) {
   return (
@@ -49,7 +48,7 @@ const social = [
   { href: "https://github.com", label: "GitHub", Icon: IconGithub },
 ] as const;
 
-export default function SiteFooter() {
+export default function SiteFooter({ navLinks }: { navLinks: FooterNavItem[] }) {
   const year = new Date().getFullYear();
 
   return (
@@ -64,12 +63,11 @@ export default function SiteFooter() {
           className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 sm:text-[11px] sm:tracking-[0.28em]"
           aria-label="Site sections"
         >
-          {intelNav.map(({ href, label, hint }) => (
+          {navLinks.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               className="touch-manipulation text-zinc-500 transition-colors hover:text-cyan-400/90 active:opacity-80"
-              title={hint}
             >
               {label}
             </Link>
