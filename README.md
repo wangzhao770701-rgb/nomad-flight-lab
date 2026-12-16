@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nomad Flight Lab
 
-## Getting Started
+A Next.js storefront that brings together **Shopify** and **Prismic**:
 
-First, run the development server:
+- **Shopify** is the source of truth for products, including names, descriptions, images, prices, variants, and availability.
+- **Prismic** is the content management system for editorial pages and page layouts. Editors manage the homepage content in Prismic; the app renders it with Prismic slices.
+- **Next.js** connects the two services and serves the storefront. Product data is queried from Shopify's Storefront GraphQL API, while page content is queried from Prismic.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Requirements
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Node.js and npm
+- A Shopify store with a Storefront API access token
+- A Prismic repository configured for this project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Install dependencies:
 
-## Learn More
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Create a `.env.local` file in the project root and configure the service credentials:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```env
+   SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
+   SHOPIFY_STOREFRONT_ACCESS_TOKEN=your-storefront-access-token
+   NEXT_PUBLIC_PRISMIC_ENVIRONMENT=nomad-flight-lab
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   Set `NEXT_PUBLIC_PRISMIC_ENVIRONMENT` to your Prismic repository name. The project defaults to `nomad-flight-lab` when this variable is omitted.
 
-## Deploy on Vercel
+3. Start the development server:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   Open [http://localhost:3000](http://localhost:3000).
+
+## Editing content
+
+- **Products:** Create and maintain product information in Shopify. The storefront fetches product listings and product details from Shopify using the Storefront API.
+- **Pages and editorial content:** Edit the homepage and its slices in the Prismic dashboard. Run `npm run slicemachine` to open Slice Machine when working on slice models locally.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run slicemachine` | Start Slice Machine |
+
+## Project structure
+
+- `src/lib/shopify.ts` — Shopify Storefront API client and product queries
+- `src/prismicio.ts` — Prismic client and preview setup
+- `src/app/page.tsx` — Loads the Prismic homepage and renders its slices
+- `src/slices/` — Prismic slice components
+- `customtypes/` — Prismic custom type models
+
+## Learn more
+
+- [Next.js documentation](https://nextjs.org/docs)
+- [Prismic documentation](https://prismic.io/docs)
+- [Shopify Storefront API](https://shopify.dev/docs/api/storefront)
